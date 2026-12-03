@@ -1,0 +1,37 @@
+[project]
+name = "img-copy-detector"
+version = "0.1.0"
+description = "Local pairwise duplicate-region detector for image batches"
+readme = "README.md"
+authors = [
+    { name = "sun.xingyu", email = "sun.xingyu@lmwn.com" }
+]
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "fastapi>=0.165.0",
+    "numpy>=2.5.5",
+    "opencv-python-headless>=5.1.0.95",
+    "pillow>=13.0.0",
+    "python-multipart>=0.0.34",
+    "scipy>=1.18.1",
+    "uvicorn[standard]>=0.55.0",
+]
+
+[project.scripts]
+img-copy-detector = "img_copy_detector.main:main"
+
+[build-system]
+requires = ["uv_build>=0.13.9,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "httpx>=0.29.0",
+    "pytest>=9.2.0",
+    "pytest-cov>=7.1.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+pythonpath = ["."]

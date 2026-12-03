@@ -1,0 +1,6 @@
+Source Han Sans CN Regular (Subset OTF)
+Copyright 2014-2021 Adobe (http://www.adobe.com/), with Reserved Font Name 'Source'.
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+https://scripts.sil.org/OFL
+https://github.com/adobe-fonts/source-han-sans

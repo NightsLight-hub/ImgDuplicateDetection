@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="session-token" content="__SESSION_TOKEN__">
+  <title>重复区域检测</title>
+  <link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>重复区域检测</h1>
+      <p>在一组图片里找出平移、旋转、局部放大、镜像或局部拉伸的相同内容，并画出红框。</p>
+    </header>
+
+    <section id="picker">
+      <div id="drop" class="drop">
+        <p>拖入图片，或<button type="button" id="browse">选择图片</button></p>
+        <p class="hint">JPG / PNG，最多 200 张。检测期间不能再开一批。</p>
+        <input id="files" type="file" accept=".jpg,.jpeg,.png,image/jpeg,image/png" multiple hidden>
+      </div>
+      <ul id="queue" class="queue"></ul>
+      <details>
+        <summary>高级参数</summary>
+        <label>通道
+          <select id="channel">
+            <option value="gray" selected>灰度</option>
+            <option value="green">绿色通道</option>
+          </select>
+        </label>
+        <label>展示阈值
+          <input id="ratio" type="number" min="0" max="1" step="0.01" value="0.01">
+        </label>
+        <p class="hint">阈值只影响这一批的结果展示。相似、镜像和非刚性会分行显示。</p>
+      </details>
+      <button type="button" id="start" disabled>开始检测</button>
+      <section id="progress" class="run-progress" hidden>
+        <div class="progress-row">
+          <strong id="phase">准备中</strong>
+          <span id="counts"></span>
+        </div>
+        <div id="bar-track" class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="检测进度">
+          <div id="bar"></div>
+        </div>
+        <p id="summary"></p>
+        <ul id="rejected" class="rejected"></ul>
+      </section>
+      <p id="form-error" class="error"></p>
+    </section>
+
+    <section id="results" hidden>
+      <div class="filters">
+        <input id="search" type="search" placeholder="按文件名筛选">
+        <label>最小比例 <input id="filter-ratio" type="number" min="0" max="1" step="0.01" value="0.01"></label>
+        <label><input id="only-review" type="checkbox"> 只看待核对</label>
+        <button type="button" id="download-zip" disabled>下载全部结果</button>
+      </div>
+      <div id="cards" class="cards"></div>
+      <details id="anomalies" hidden>
+        <summary>无法判断 / 失败</summary>
+        <ul id="anomaly-list"></ul>
+      </details>
+    </section>
+  </main>
+
+  <dialog id="viewer">
+    <button type="button" id="close-viewer">关闭</button>
+    <div id="viewer-body"></div>
+  </dialog>
+  <dialog id="explain">
+    <button type="button" id="close-explain">关闭</button>
+    <h2 id="explain-title"></h2>
+    <div id="explain-body"></div>
+  </dialog>
+  <script src="/static/app.js"></script>
+</body>
+</html>
