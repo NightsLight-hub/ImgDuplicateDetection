@@ -8,14 +8,14 @@ from pathlib import Path
 
 from PIL import ImageFont
 
+from img_copy_detector.paths import font_file
+
 _BUNDLED = "SourceHanSansCN-Regular.otf"
 
 
 def _candidates() -> list[Path]:
-    here = Path(__file__).resolve()
-    repo = here.parents[3]
     paths = [
-        repo / "assets" / "fonts" / _BUNDLED,
+        font_file(),
         Path.cwd() / "assets" / "fonts" / _BUNDLED,
     ]
     if sys.platform == "win32":

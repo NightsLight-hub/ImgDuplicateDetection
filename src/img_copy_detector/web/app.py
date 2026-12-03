@@ -3,17 +3,17 @@
 from __future__ import annotations
 
 import secrets
-from pathlib import Path
 
 from fastapi import FastAPI, File, Form, HTTPException, Request, UploadFile
 from fastapi.responses import FileResponse, HTMLResponse
 from fastapi.staticfiles import StaticFiles
 
 from img_copy_detector.config import Settings
+from img_copy_detector.paths import static_dir
 from img_copy_detector.run.current import BadRequest, Conflict, NotReady, RunManager
 from img_copy_detector.web.security import authorize_write
 
-_STATIC = Path(__file__).resolve().parent.parent / "static"
+_STATIC = static_dir()
 
 
 def create_app(settings: Settings) -> FastAPI:
