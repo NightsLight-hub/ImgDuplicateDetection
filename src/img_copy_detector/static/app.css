@@ -107,6 +107,51 @@ label {
   margin-right: 16px;
 }
 
+button.help {
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border-radius: 50%;
+  background: #efe8e1;
+  color: #5e584f;
+  font-weight: 700;
+  line-height: 22px;
+}
+
+button.help:hover,
+button.help:focus-visible {
+  background: #9f2d2d;
+  color: white;
+}
+
+.help-wrap {
+  position: relative;
+  display: inline-flex;
+}
+
+.tip {
+  display: none;
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 8px);
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 240px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: #1d1b19;
+  color: white;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.4;
+  z-index: 2;
+}
+
+.help-wrap:hover .tip,
+.help-wrap:focus-within .tip {
+  display: block;
+}
+
 .error {
   color: #9f2d2d;
   min-height: 1.2em;
@@ -150,19 +195,22 @@ label {
   gap: 20px;
 }
 
-.algorithm-row h3 {
-  margin: 0 0 8px;
-  font-size: 16px;
+.algorithm-fold {
+  background: white;
+  border-radius: 12px;
+  padding: 4px 14px 12px;
+}
+
+.algorithm-fold summary {
+  cursor: pointer;
+  font-weight: 600;
+  padding: 10px 2px;
 }
 
 .algorithm-cards {
   display: flex;
+  flex-direction: column;
   gap: 12px;
-  overflow-x: auto;
-}
-
-.algorithm-cards .card {
-  flex: 0 0 min(100%, 720px);
 }
 
 .card {

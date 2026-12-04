@@ -23,16 +23,19 @@
       <ul id="queue" class="queue"></ul>
       <details>
         <summary>高级参数</summary>
-        <label>通道
-          <select id="channel">
-            <option value="gray" selected>灰度</option>
-            <option value="green">绿色通道</option>
-          </select>
+        <label>
+          <input id="fluorescence" type="checkbox">
+          这是荧光图
         </label>
-        <label>展示阈值
+        <label class="threshold">
+          展示阈值
           <input id="ratio" type="number" min="0" max="1" step="0.01" value="0.01">
+          <span class="help-wrap">
+            <button type="button" class="help" aria-describedby="ratio-tip">?</button>
+            <span id="ratio-tip" class="tip" role="tooltip">重复区域面积超过阈值就算相似图片。</span>
+          </span>
         </label>
-        <p class="hint">阈值只影响这一批的结果展示。相似、镜像和非刚性会分行显示。</p>
+        <p class="hint">阈值只影响这一批的结果展示。相似、镜像和非刚性会分成三个折叠。</p>
       </details>
       <button type="button" id="start" disabled>开始检测</button>
       <section id="progress" class="run-progress" hidden>

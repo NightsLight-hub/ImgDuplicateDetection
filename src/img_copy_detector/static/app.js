@@ -79,7 +79,7 @@ async function startRun() {
   const requestToken = crypto.randomUUID();
   queue.forEach((file) => body.append("files", file, file.name));
   body.append("request_token", requestToken);
-  body.append("channel", document.querySelector("#channel").value);
+  body.append("channel", document.querySelector("#fluorescence").checked ? "green" : "gray");
   body.append("min_display_ratio", document.querySelector("#ratio").value);
   const response = await fetch("/api/run", {
     method: "POST",
@@ -198,15 +198,23 @@ async function loadResults(id) {
   const payload = await response.json();
   cards.replaceChildren();
   groupByAlgorithm(payload.items).forEach((group) => {
-    const section = document.createElement("section");
-    section.className = "algorithm-row";
-    const heading = document.createElement("h3");
-    heading.textContent = group.label;
-    const row = document.createElement("div");
-    row.className = "algorithm-cards";
-    group.items.forEach((item) => row.append(renderCard(item)));
-    section.append(heading, row);
-    cards.append(section);
+    const fold = document.createElement("details");
+    fold.className = "algorithm-fold";
+    fold.open = group.items.length > 0;
+    const summary = document.createElement("summary");
+    summary.textContent = `${group.label}（${group.items.length}）`;
+    const list = document.createElement("div");
+    list.className = "algorithm-cards";
+    if (group.items.length === 0) {
+      const empty = document.createElement("p");
+      empty.className = "hint";
+      empty.textContent = "没有相似图组";
+      list.append(empty);
+    } else {
+      group.items.forEach((item) => list.append(renderCard(item)));
+    }
+    fold.append(summary, list);
+    cards.append(fold);
   });
   const anomalies = payload.anomalies || {};
   const entries = [...(anomalies.undetermined || []), ...(anomalies.failed || [])];
@@ -223,27 +231,18 @@ async function loadResults(id) {
 }
 
 function groupByAlgorithm(items) {
-  const order = ["identity", "similarity-ransac-v1", "similarity", "mirror", "nonrigid", "mirror_nonrigid"];
-  const groups = new Map();
+  const folds = [
+    { id: "similarity", label: "相似变换", algorithms: ["identity", "similarity-ransac-v1", "similarity"] },
+    { id: "mirror", label: "镜像", algorithms: ["mirror", "mirror_nonrigid"] },
+    { id: "nonrigid", label: "非刚性形变", algorithms: ["nonrigid"] },
+  ].map((fold) => ({ ...fold, items: [] }));
   items.forEach((item) => {
+    if (item.found === false) return;
     const id = item.algorithm || (item.transform === "identity" ? "identity" : "similarity-ransac-v1");
-    const labels = {
-      identity: "完全相同",
-      "similarity-ransac-v1": "相似变换",
-      similarity: "相似变换",
-      mirror: "镜像",
-      nonrigid: "非刚性形变",
-      mirror_nonrigid: "镜像加非刚性",
-    };
-    const label = item.algorithm_label || labels[id] || "相似变换";
-    if (!groups.has(id)) groups.set(id, { id, label, items: [] });
-    groups.get(id).items.push(item);
+    const fold = folds.find((entry) => entry.algorithms.includes(id)) || folds[0];
+    fold.items.push(item);
   });
-  return [...groups.values()].sort((left, right) => {
-    const leftRank = order.indexOf(left.id);
-    const rightRank = order.indexOf(right.id);
-    return (leftRank < 0 ? order.length : leftRank) - (rightRank < 0 ? order.length : rightRank);
-  });
+  return folds;
 }
 
 function renderCard(item) {
