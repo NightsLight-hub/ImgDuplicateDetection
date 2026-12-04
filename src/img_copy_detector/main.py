@@ -28,3 +28,7 @@ def main() -> None:
     if settings.open_browser:
         threading.Timer(0.4, lambda: webbrowser.open(url)).start()
     uvicorn.run(app, host=settings.host, port=port, log_level="info")
+
+
+if __name__ == "__main__":
+    main()
